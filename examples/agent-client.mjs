@@ -1,12 +1,12 @@
-// OrbitPay agent client example — the full pay-per-call flow in one script.
+// OrbitPay agent client example, the full pay-per-call flow in one script.
 //
 //   node server.js                          # terminal 1: the API provider
 //   node examples/agent-client.mjs          # terminal 2: the buying agent
 //
 // The agent needs no account, card, or API key. It discovers the catalog,
 // hits a paid endpoint, reads the machine-readable 402 payment
-// requirements, creates an invoice, and — once the invoice is paid on
-// Stellar — retries and gets the payload with on-chain proof attached.
+// requirements, creates an invoice, and, once the invoice is paid on
+// Stellar, retries and gets the payload with on-chain proof attached.
 //
 // Paying is deliberately left to the agent's own wallet: this script never
 // holds a secret key. It prints the exact payment to make (and the SEP-7
@@ -51,8 +51,8 @@ export async function run() {
   // 1. Discover what is for sale and what each call costs.
   const catalog = await call('/api/services');
   const service = (catalog.body.services || []).find((s) => s.id === SERVICE);
-  if (!service) throw new Error(`unknown service "${SERVICE}" — see GET /api/services`);
-  console.log(`service: ${service.id} — ${service.description}`);
+  if (!service) throw new Error(`unknown service "${SERVICE}", see GET /api/services`);
+  console.log(`service: ${service.id}, ${service.description}`);
 
   // 2. Call the paid endpoint with no invoice. The 402 refusal itself
   //    carries the full payment requirements, so no docs are needed.
@@ -71,13 +71,13 @@ export async function run() {
   if (created.status !== 201) throw new Error(`invoice failed: ${JSON.stringify(created.body)}`);
   const invoice = created.body;
   if (invoice.amount !== accept.amount || invoice.destination !== accept.payTo) {
-    throw new Error('invoice does not match the 402 requirements — refusing to pay');
+    throw new Error('invoice does not match the 402 requirements, refusing to pay');
   }
   console.log(`invoice ${invoice.id}: pay ${invoice.amount} ${invoice.asset} to ${invoice.destination}`);
   console.log(`memo (exact): ${invoice.memo}`);
   console.log(`wallet link: ${invoice.payUri}`);
 
-  // 4. The agent pays from its own wallet (not shown — no keys here),
+  // 4. The agent pays from its own wallet (not shown, no keys here),
   //    then this client polls until OrbitPay verifies it on-chain.
   const deadline = Date.now() + WAIT_SECONDS * 1000;
   let status = invoice;
