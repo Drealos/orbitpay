@@ -1,0 +1,13 @@
+{
+  "network": "testnet",
+  "service": "account-brief",
+  "invoiceId": "ORBIT-F9BFB4AC5720",
+  "amount": "1.0",
+  "asset": "XLM",
+  "payer": "GC2XHHOMW36DLZ4HKJRDQJ2S4YNDLAD5VT54MJWGRBLSTHQ54LLLVOFD",
+  "receiver": "GATR3VS7MOM4AKXFPITR2UJDLFW6C2QEPDNXUMLAMEUVAF5NSIOQ74IQ",
+  "txHash": "600e49389d05c237ba34b4e6b0d5cb37aee9b376014d76552af92a4fece327b0",
+  "ledger": 6273565,
+  "explorer": "https://stellar.expert/explorer/testnet/tx/600e49389d05c237ba34b4e6b0d5cb37aee9b376014d76552af92a4fece327b0",
+  "verifiedAt": "2026-12-16T03:24:41.469Z"
+}

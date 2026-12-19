@@ -1,0 +1,15 @@
+{
+  "description": "Pay-per-call APIs for AI agents, settled on Stellar",
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "name": "orbitpay",
+  "scripts": {
+    "proof": "node scripts/testnet-proof.mjs",
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "0.4.0"
+}

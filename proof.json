@@ -1,0 +1,11 @@
+{
+  "network": "testnet",
+  "invoiceId": "ORBIT-24276CD7CC9D",
+  "amountXlm": "1.0",
+  "payer": "GCZBS6377DDT5BVM4UOQSKWKJQHUO3ORG5RFZMCAPFNU7XZGN2RB4WRU",
+  "receiver": "GABYYP3MQTDQG5HNVVZ67HXAD5VNXE7GXOIIYIMAQTXOG3TLEXAF72U7",
+  "txHash": "c27c1a1510f75a76d7f5c2dab9bb90afb7f0b6dea8b0bc32321d317dd18509bc",
+  "ledger": 6256312,
+  "explorer": "https://stellar.expert/explorer/testnet/tx/c27c1a1510f75a76d7f5c2dab9bb90afb7f0b6dea8b0bc32321d317dd18509bc",
+  "verifiedAt": "2026-12-15T03:26:55.608Z"
+}

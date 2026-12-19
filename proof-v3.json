@@ -1,0 +1,20 @@
+{
+  "network": "testnet",
+  "version": "v3 (catalog pricing + persistence + single-use redemption)",
+  "service": "ledger-brief",
+  "invoiceId": "ORBIT-7B83696038BF",
+  "amountXlm": "1.0",
+  "payer": "GDUOPZJLZMXGPOPBX57H6JOR4VVYBGEBFW2AGPVF4GIJ4JWXSC654PMK",
+  "receiver": "GC5F5P2SJWJKDOA2G47GHKEKODKNBAAJ4JYKTAUW3LBBP5K55MZAYMRW",
+  "txHash": "6f051e09b1d17c79fe1cfb4fcf8ec61d6167b8bde1f4c2d8d8ded28d73a86e16",
+  "ledger": 6291039,
+  "explorer": "https://stellar.expert/explorer/testnet/tx/6f051e09b1d17c79fe1cfb4fcf8ec61d6167b8bde1f4c2d8d8ded28d73a86e16",
+  "checks": {
+    "underpayRefused": 400,
+    "premiumBeforePayment": 402,
+    "premiumAfterPayment": 200,
+    "premiumSecondUse": 402
+  },
+  "redeemedAt": "2026-12-17T03:40:52.554Z",
+  "verifiedAt": "2026-12-17T03:40:52.558Z"
+}
