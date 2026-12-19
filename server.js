@@ -1,4 +1,4 @@
-// OrbitPay — pay-per-call APIs for AI agents, settled on Stellar.
+// OrbitPay, pay-per-call APIs for AI agents, settled on Stellar.
 // Run: node server.js   (then open http://localhost:3000)
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
