@@ -1,4 +1,6 @@
-# OrbitPay: pay-per-call APIs for AI agents, settled on Stellar
+# OrbitPay: agents pay for API calls on Stellar, no account needed
+
+Built by Segzy.
 
 AI agents can call APIs, but they cannot open accounts, pass card checks, or hold API keys issued to a human. OrbitPay lets any agent pay per call in XLM or USDC: the server issues an invoice, the agent pays it on Stellar, and the endpoint unlocks only after the payment is verified on-chain. No account, no card, no API key.
 
