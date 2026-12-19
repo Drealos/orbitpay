@@ -13,6 +13,17 @@ node server.js
 
 Requires Node >= 18. Nothing to install for the app itself.
 
+## Agent client example
+
+The full buying flow in one zero-dependency script — discover the catalog, read the 402 payment requirements, create an invoice, then retry once the payment verifies on-chain:
+
+```bash
+node server.js                     # terminal 1
+node examples/agent-client.mjs     # terminal 2 (or: npm run agent)
+```
+
+The client never holds a secret key: it prints the exact payment and SEP-7 wallet link for the agent's own wallet, polls invoice status, and unlocks the paid endpoint with the on-chain proof attached. `WAIT_SECONDS=0` prints the invoice and exits; `SERVICE`, `ASSET` and `ORBITPAY_URL` select the call.
+
 ## How it works
 
 1. `POST /api/invoices` `{ "service": "ledger-brief", "asset": "XLM" }` (or `"asset": "USDC"`) → invoice at the fixed catalog price (ledger-brief: 1 XLM / 0.1 USDC; account-brief: 2 XLM / 0.2 USDC — the buyer cannot name their own amount for a paid service) with a unique memo (`ORBIT-…`), a SEP-7 `web+stellar:pay` link any Stellar wallet can open (with `asset_code`/`asset_issuer` for non-native assets), and a 30-minute expiry. Invoices persist to `data/invoices.json` (override with `ORBITPAY_STORE`), so a restart does not clear them.
@@ -38,7 +49,7 @@ A real end-to-end run on 2026-12-15: ephemeral Friendbot-funded accounts, 1 XLM 
 ## Tests
 
 ```bash
-npm test   # 12 tests: invoice/SEP-7 shape, validation, XLM + USDC payment-matching, catalog pricing, single-use redemption, store persistence, 402 payment requirements
+npm test   # 14 tests: invoice/SEP-7 shape, validation, XLM + USDC payment-matching, catalog pricing, single-use redemption, store persistence, 402 payment requirements
 ```
 
 ## Config (environment, no secrets)
@@ -54,7 +65,7 @@ npm test   # 12 tests: invoice/SEP-7 shape, validation, XLM + USDC payment-match
 
 ## Honest status / what's mocked
 
-- Working: XLM + USDC invoices at fixed catalog prices (buyer cannot underpay by naming an amount), SEP-7 links, on-chain payment verification against live Horizon, two paid endpoints with per-service 402 unlock and single-use redemption, invoices persisted to disk across restarts, service catalog, machine-readable x402-style 402 payment requirements (`accepts`: scheme, network, asset + issuer, amount, payTo, memo required — settlement is a plain Stellar payment verified via Horizon, not an x402 facilitator), tx verifier, web UI, 12 tests, three testnet proofs.
+- Working: XLM + USDC invoices at fixed catalog prices (buyer cannot underpay by naming an amount), SEP-7 links, on-chain payment verification against live Horizon, two paid endpoints with per-service 402 unlock and single-use redemption, invoices persisted to disk across restarts, service catalog, machine-readable x402-style 402 payment requirements (`accepts`: scheme, network, asset + issuer, amount, payTo, memo required — settlement is a plain Stellar payment verified via Horizon, not an x402 facilitator), tx verifier, web UI, agent client example, 14 tests, three testnet proofs.
 - Demo-grade: invoice persistence is a JSON file, not a database; paid payloads are live-ledger and account briefs. Production would add a database and webhook delivery. USDC settlement is implemented and unit-tested (exact code + issuer matching); the live testnet proofs so far are XLM.
 - No secret keys anywhere in this repo; the app only reads the chain and issues invoices.
 
