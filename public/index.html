@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrbitPay — pay-per-call APIs on Stellar</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b0e1a;color:#e8ebff;margin:0;padding:24px;max-width:820px;margin-inline:auto}
+h1{font-size:2rem;margin:.2em 0}.sub{color:#9aa3c7}
+.card{background:#141936;border:1px solid #26306b;border-radius:14px;padding:18px;margin:16px 0}
+button{background:#6c5cff;color:#fff;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;font-weight:600}
+input,select{background:#0b0e1a;color:#e8ebff;border:1px solid #26306b;border-radius:9px;padding:10px;width:180px}
+pre{white-space:pre-wrap;word-break:break-all;background:#0b0e1a;padding:12px;border-radius:9px;font-size:.82rem}
+a{color:#9d8fff}.pill{display:inline-block;background:#1e7d4f;border-radius:99px;padding:2px 10px;font-size:.8rem}
+</style></head><body>
+<h1>🛰️ OrbitPay</h1>
+<p class="sub">Pay-per-call APIs for AI agents, settled on Stellar. No account, no card, no API key — an agent pays an invoice on-chain and the endpoint unlocks. <span class="pill" id="net">testnet…</span></p>
+
+<div class="card"><h3>1. Create an invoice</h3>
+<label>Service <select id="svc"><option>ledger-brief</option><option>account-brief</option></select></label>
+<label>Asset <select id="asset"><option>XLM</option><option>USDC</option></select></label>
+<span class="sub" id="price"></span>
+<button id="create">Create invoice</button>
+<pre id="inv">No invoice yet.</pre></div>
+
+<div class="card"><h3>2. Pay it, then unlock</h3>
+<p class="sub">Open the SEP-7 pay link in any Stellar wallet (testnet), or pay the destination with the exact memo. Then:</p>
+<button id="check">Check payment on Stellar</button>
+<button id="unlock">Call paid endpoint</button>
+<pre id="out">Waiting…</pre></div>
+
+<div class="card"><h3>Verify any Stellar transaction</h3>
+<input id="hash" placeholder="64-char tx hash" style="width:70%">
+<button id="verify">Verify</button><pre id="vout"></pre></div>
+
+<script>
+let invoice=null,catalog=[];const $=id=>document.getElementById(id);
+const showPrice=()=>{const s=catalog.find(x=>x.id===$('svc').value);
+ $('price').textContent=s?`price: ${s.prices[$('asset').value]} ${$('asset').value} per call (set by catalog)` :'';};
+fetch('/api/services').then(r=>r.json()).then(d=>{catalog=d.services;showPrice();}).catch(()=>{});
+fetch('/api/network').then(r=>r.json()).then(n=>$('net').textContent=
+ `${n.network} · ledger ${n.latestLedger}`).catch(()=>$('net').textContent='horizon unreachable');
+$('svc').onchange=showPrice;$('asset').onchange=showPrice;
+$('create').onclick=async()=>{const r=await fetch('/api/invoices',{method:'POST',
+ headers:{'content-type':'application/json'},
+ body:JSON.stringify({service:$('svc').value,asset:$('asset').value})});
+ invoice=await r.json();
+ $('inv').innerHTML=JSON.stringify(invoice,null,2)+
+  `\n\n<a href="${invoice.payUri}">Open in Stellar wallet (SEP-7)</a>`;};
+$('check').onclick=async()=>{if(!invoice)return $('out').textContent='Create an invoice first.';
+ $('out').textContent=JSON.stringify(await(await fetch(`/api/invoices/${invoice.id}/status`)).json(),null,2);};
+$('unlock').onclick=async()=>{if(!invoice)return $('out').textContent='Create an invoice first.';
+ const acct=invoice.service==='account-brief'?'&account='+encodeURIComponent(prompt('Stellar account to brief (G...)')||''):'';
+ const r=await fetch(`/api/premium/${invoice.service}?invoice=${invoice.id}${acct}`);
+ $('out').textContent=r.status+'\n'+JSON.stringify(await r.json(),null,2);};
+$('verify').onclick=async()=>{const r=await fetch('/api/verify',{method:'POST',
+ headers:{'content-type':'application/json'},body:JSON.stringify({txHash:$('hash').value.trim()})});
+ $('vout').textContent=JSON.stringify(await r.json(),null,2);};
+</script></body></html>
