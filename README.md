@@ -5,6 +5,16 @@ AI agents can call APIs, but they cannot open accounts, pass card checks, or hol
 
 Built for **Stellar Hacks: Full Orbit**. Agent payments were one of Stellar's 2026 tracks. This is a working version of that idea.
 
+## Screenshots
+
+Real run on Stellar testnet, 21 Dec 2026. Home with live ledger and catalog price, invoice created with SEP-7 pay link, and the paid endpoint refusing an unpaid invoice with 402.
+
+![OrbitPay home, live testnet ledger and catalog price](screenshots/01-home.png)
+
+![Invoice created, unpaid, with SEP-7 pay link](screenshots/02-invoice-created.png)
+
+![Paid endpoint returns 402 until the invoice is paid](screenshots/03-unpaid-402.png)
+
 ## How to run (one command, zero dependencies)
 
 ```bash
